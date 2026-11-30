@@ -1,0 +1,18 @@
+/* Galaxy atmosphere: soft nebula light + layered stars. No planets, no rings. */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+
+.sky__nebula {
+  position: absolute; inset: -12%;
+  background:
+    radial-gradient(48% 38% at 82% 8%, rgba(109, 40, 217, 0.34), transparent 70%),
+    radial-gradient(44% 36% at 6% 55%, rgba(59, 130, 246, 0.17), transparent 70%),
+    radial-gradient(40% 30% at 70% 98%, rgba(139, 92, 246, 0.16), transparent 70%),
+    radial-gradient(30% 24% at 28% 6%, rgba(96, 165, 250, 0.09), transparent 70%);
+  animation: nebula-drift 40s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.sky__stars { position: absolute; inset: 0; }
+
+@keyframes nebula-drift { to { transform: translate3d(-2.5%, 2%, 0) scale(1.08); } }
+
+@media (max-width: 700px) { .sky__nebula { animation-duration: 60s; } }
